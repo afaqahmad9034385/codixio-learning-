@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codixio - AI-Powered Learning Platform</title>
+    <link href="./src/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+    <header class="bg-black/80 backdrop-blur-sm fixed w-full z-50 top-0 border-b border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div>
+                    <h1 class="text-2xl font-bold">
+                        <span class="text-pink-500">Codixio</span><span class="text-purple-500 text-2xl">.</span>
+                    </h1>
+                </div>
+                <div class="hidden md:flex">
+                    <nav class="flex items-center space-x-2">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Home</a>
+                        <a href="#subjects" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Subjects</a>
+                        <a href="#features" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Features</a>
+                        <a href="#research" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Research</a>
+                    </nav>
+                </div>
+                <div id="auth-container" class="hidden md:block">
+                    <button onclick="openLoginModal()" class="bg-pink-600 text-white px-5 py-2 rounded-full font-semibold text-sm hover:bg-pink-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden items-center justify-center p-4">
+        <div class="bg-gray-900 rounded-xl w-full max-w-sm text-center p-8 shadow-2xl relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-light">&times;</button>
+            <h3 class="text-2xl font-bold text-white mb-2">Welcome to <span class="text-pink-500">Codixio</span></h3>
+            <p class="text-gray-400 mb-6">Enter your email to log in.</p>
+            <div class="space-y-4">
+                <input type="email" id="emailInput" placeholder="your.email@example.com" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-pink-600">
+                <button id="loginBtn" onclick="performLogin()" class="w-full bg-pink-600 text-white px-5 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-all duration-300">
+                    Continue with Email
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section id="modern-hero" class="min-h-screen bg-black py-24 px-4 flex items-center justify-center relative overflow-hidden">
+        <div class="bg-grid-pattern absolute inset-0 w-full h-full"></div>
+        <div class="relative max-w-7xl mx-auto z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <div class="md:col-span-2 bento-card p-8 md:p-10 flex flex-col justify-center animate-slide-in-up" style="animation-delay: 0.1s;">
+                    <h1 class="text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-4">
+                        Redefining Learning <br> with
+                        <span class="text-pink-500">Codixio AI</span>
+                    </h1>
+                    <p class="text-gray-300">
+                        Master any subject with your own personal AI tutor. This intelligent, interactive tool gives you instant guidance, helping you understand complex topics and master new skills.
+                    </p>
+                    <div class="mt-8">
+                        <button onclick="scrollToSubjects()" class="bg-pink-600 text-white px-7 py-3 rounded-full font-semibold hover:bg-pink-700 transform hover:scale-105 transition-all duration-300 shadow-lg shadow-pink-500/30">
+                            Start Learning Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="md:row-span-2 bento-card p-8 flex flex-col items-center text-center animate-slide-in-up" style="animation-delay: 0.2s;">
+                    <h3 class="mt-4 text-2xl font-bold text-white mb-3">Afaq Ahmad</h3>
+                    <p class="font-medium">Architect of <span class="text-pink-500">Codixio</span> </p>
+                    <p class="mt-6 text-gray-300 flex-grow">
+                        "My vision is to empower learners everywhere by making sophisticated AI education tools simple and accessible for all."
+                    </p>
+                    <img src="afaq ahmad.jpg" alt="Afaq Ahmad" class="creator-img w-77 h-77 rounded-full object-cover shadow-xl mt-6">
+                </div>
+
+                <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bento-card p-8 animate-slide-in-up" style="animation-delay: 0.3s;">
+                        <h3 class="text-xl font-bold text-white mb-2">Neural Core</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Our AI network, processing knowledge in real-time.</p>
+                        <div class="neural-network-container h-24 relative">
+                            <div class="node" style="top: 10%; left: 15%;"></div>
+                            <div class="node" style="top: 45%; left: 30%;"></div>
+                            <div class="node" style="top: 80%; left: 20%;"></div>
+                            <div class="node" style="top: 25%; left: 55%;"></div>
+                            <div class="node" style="top: 70%; left: 65%;"></div>
+                            <div class="node" style="top: 40%; left: 85%;"></div>
+                            <svg class="connections" width="100%" height="100%">
+                                <line x1="15%" y1="10%" x2="30%" y2="45%"></line>
+                                <line x1="30%" y1="45%" x2="20%" y2="80%"></line>
+                                <line x1="15%" y1="10%" x2="55%" y2="25%"></line>
+                                <line x1="30%" y1="45%" x2="55%" y2="25%"></line>
+                                <line x1="20%" y1="80%" x2="65%" y2="70%"></line>
+                                <line x1="55%" y1="25%" x2="85%" y2="40%"></line>
+                                <line x1="65%" y1="70%" x2="85%" y2="40%"></line>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="bento-card p-8 animate-slide-in-up flex flex-col justify-center" style="animation-delay: 0.4s;" id="live-activity-card">
+                        <h3 class="text-xl font-bold text-white mb-4">Live Learning Activity</h3>
+                        <div class="space-y-5">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-2">Topics Mastered</p>
+                                <div class="progress-bar-container bg-gray-700/50 rounded-full h-3">
+                                    <div class="progress-bar-fill bg-pink-500 rounded-full h-3" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">Code Accuracy</p>
+                                <span class="text-3xl font-bold text-purple-400 stat-counter-glow" data-target="96" data-suffix="%">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="mt-[-55px] bg-gray-950 relative py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Research Tools</h2>
+                <p class="text-gray-400">Harness the power of <span class="text-pink-500">Codixio</span><span class="text-purple-500"> AI</span> for deep-dive research on any topic.</p>
+            </div>
+            <div class="relative w-full">
+                <input type="text" id="researchInput" placeholder="Search for articles, topics, or data..." class="w-full pl-5 pr-32 py-4 bg-black border-2 border-gray-700 rounded-full text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors duration-300">
+                <button onclick="performResearchSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-purple-600 text-white px-8 py-2.5 rounded-full font-semibold text-sm hover:bg-purple-700 transform hover:scale-105 transition-all duration-300">
+                    Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-purple-400 mb-4">Revolutionary Features</h2>
+                <p class="text-gray-400">Experience the next generation of learning and research tools</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="text-left">
+                    <h3 class="text-3xl font-bold text-white mb-3">AI-Powered Learning Assistant</h3>
+                    <p class="text-gray-300 mb-8">Our advanced AI understands your learning style, tracks your progress, and adapts in real-time to provide personalized recommendations and explanations.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center"><span class="flex-shrink-0 w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center mr-4"><i class="fa-solid fa-check text-white text-xs"></i></span><span class="text-gray-300">Personalized learning paths</span></li>
+                        <li class="flex items-center"><span class="flex-shrink-0 w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center mr-4"><i class="fa-solid fa-check text-white text-xs"></i></span><span class="text-gray-300">Real-time doubt resolution</span></li>
+                        <li class="flex items-center"><span class="flex-shrink-0 w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center mr-4"><i class="fa-solid fa-check text-white text-xs"></i></span><span class="text-gray-300">Adaptive difficulty adjustment</span></li>
+                    </ul>
+                </div>
+                <div class="bg-black border border-gray-700/50 rounded-2xl p-8">
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center font-bold text-white text-sm"><i class="fa-solid fa-robot"></i></div>
+                            <h4 class="text-white font-semibold">AI Assistant</h4>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <p class="text-gray-300"><strong class="text-pink-400">You:</strong> I'm struggling with recursion in learning.</p>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <p class="text-gray-300"><strong class="text-purple-400">AI:</strong> Let me create a visual explanation and practice problems tailored to your current level...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="code-analyzer-section">
+        <div class="analyzer-container-wrapper">
+            <div class="analyzer-header">
+                <h2 class="mb-4">AI Code Debugger</h2>
+                <p>Get instant analysis from our AI. Just paste your code, or even a natural language request, and see it come to life.</p>
+            </div>
+            <div class="analyzer-main-ui">
+                <div class="analyzer-grid">
+                    <div class="code-editor">
+                        <div class="code-editor-header">
+                            <span class="dot" style="background-color: #ef4444;"></span>
+                            <span class="dot" style="background-color: #f59e0b;"></span>
+                            <span class="dot" style="background-color: #22c55e;"></span>
+                        </div>
+                        <textarea id="codeInput" placeholder="Enter code or a request, e.g., 'create a dark mode toggle in javascript'"></textarea>
+                    </div>
+                    <div class="analysis-report" id="analysisReportContainer">
+                        <h4 class="mb-4">Analysis Report</h4>
+                        <div id="analysisOutput">
+                            <div class="placeholder-text">
+                                <i class="fa-solid fa-wand-magic-sparkles text-4xl mb-4"></i>
+                                Your code or analysis will appear here.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="analyzeBtn" class="analyzer-submit-btn">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Analyze & Generate</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="learning-hub" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Interactive Learning Hub</h2>
+                <p class="text-gray-400 max-w-3xl mx-auto">Select a subject, ask a question, or start a guided pathway. Your learning journey starts here.</p>
+            </div>
+            <div class="hub-card">
+                <div>
+                    <label for="subject-selector" class="block mb-2 text-sm font-medium text-gray-300">1. Choose Your Subject</label>
+                    <div class="custom-select-wrapper">
+                        <select id="subject-selector" class="custom-select">
+                            <option value="computer">Computer Science</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="zoology">Zoology</option>
+                            <option value="history">History</option>
+                            <option value="english">English</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="dynamic-subject-content" class="dynamic-content"></div>
+                <div class="mt-8">
+                    <label for="action-input" class="block mb-2 text-sm font-medium text-gray-300">2. Ask a Question or Start Your Pathway</label>
+                    <div class="action-bar">
+                        <input type="text" id="action-input" class="action-input" placeholder="Ask anything, or leave blank to start a pathway...">
+                        <button id="hub-action-btn" class="action-btn bg-pink-600 hover:bg-pink-700">Begin Learning</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="subjects" class="py-20 bg-gray-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Explore Our Subjects</h2>
+                <p class="text-gray-400">Select a subject to begin your AI-assisted learning session</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-black border border-gray-800 rounded-xl p-8 cursor-pointer shadow-lg" onclick="openSubject('zoology')">
+                    <div class="text-5xl mb-4 text-center text-purple-400"><i class="fa-solid fa-paw"></i></div>
+                    <h3 class="text-2xl font-bold mb-3 text-center text-pink-400">Zoology</h3>
+                    <p class="text-gray-400 text-center mb-6">Study animal life, behavior, and biological processes.</p>
+                    <div class="text-center"><span class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Explore Animals</span></div>
+                </div>
+                <div class="card-hover bg-black border border-gray-800 rounded-xl p-8 cursor-pointer shadow-lg" onclick="openSubject('chemistry')">
+                    <div class="text-5xl mb-4 text-center text-purple-400"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3 class="text-2xl font-bold mb-3 text-center text-pink-400">Chemistry</h3>
+                    <p class="text-gray-400 text-center mb-6">Discover chemical reactions, compounds, and molecular structures.</p>
+                    <div class="text-center"><span class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Mix Elements</span></div>
+                </div>
+                <div class="card-hover bg-black border border-gray-800 rounded-xl p-8 cursor-pointer shadow-lg" onclick="openSubject('computer')">
+                    <div class="text-5xl mb-4 text-center text-purple-400"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3 class="text-2xl font-bold mb-3 text-center text-pink-400">Computer Science</h3>
+                    <p class="text-gray-400 text-center mb-6">Learn programming, algorithms, and software development.</p>
+                    <div class="text-center"><span class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Code Now</span></div>
+                </div>
+                <div class="card-hover bg-black border border-gray-800 rounded-xl p-8 cursor-pointer shadow-lg" onclick="openSubject('physics')">
+                    <div class="text-5xl mb-4 text-center text-purple-400"><i class="fa-solid fa-atom"></i></div>
+                    <h3 class="text-2xl font-bold mb-3 text-center text-pink-400">Physics</h3>
+                    <p class="text-gray-400 text-center mb-6">Understand matter, energy, and the laws of the universe.</p>
+                    <div class="text-center"><span class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Discover Laws</span></div>
+                </div>
+                <div class="card-hover bg-black border border-gray-800 rounded-xl p-8 cursor-pointer shadow-lg" onclick="openSubject('english')">
+                    <div class="text-5xl mb-4 text-center text-purple-400"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <h3 class="text-2xl font-bold mb-3 text-center text-pink-400">English</h3>
+                    <p class="text-gray-400 text-center mb-6">Improve grammar, literature analysis, and writing skills.</p>
+                    <div class="text-center"><span class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Read & Write</span></div>
+                </div>
+                <div class="card-hover bg-black border border-gray-800 rounded-xl p-8 cursor-pointer shadow-lg" onclick="openSubject('history')">
+                    <div class="text-5xl mb-4 text-center text-purple-400"><i class="fa-solid fa-landmark"></i></div>
+                    <h3 class="text-2xl font-bold mb-3 text-center text-pink-400">History</h3>
+                    <p class="text-gray-400 text-center mb-6">Explore historical events, civilizations, and key figures.</p>
+                    <div class="text-center"><span class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Journey Through Time</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="learning-pathways" class="py-20 bg-gray-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">
+                    Guided Learning <span class="text-pink-500">Pathways</span>
+                </h2>
+                <p class="text-gray-400 max-w-3xl mx-auto">
+                    Follow curated roadmaps designed by experts to master complex subjects from scratch.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="pathway-card">
+                    <div class="pathway-icon">
+                        <i class="fa-solid fa-code-branch text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Full-Stack Web Development</h3>
+                        <p class="text-gray-400 mb-6">Master both front-end and back-end technologies to build complete web applications.</p>
+                        <ol class="pathway-steps">
+                            <li><span>Frontend: HTML, CSS & JS</span></li>
+                            <li><span>Interactive UIs with React</span></li>
+                            <li><span>Backend with Node.js & Express</span></li>
+                            <li><span>Database Management</span></li>
+                        </ol>
+                        <button class="pathway-btn bg-pink-600 hover:bg-pink-700">Start Pathway</button>
+                    </div>
+                </div>
+                <div class="pathway-card">
+                    <div class="pathway-icon">
+                        <i class="fa-solid fa-dna text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Biological Sciences Foundation</h3>
+                        <p class="text-gray-400 mb-6">Explore the core principles of life, from molecular building blocks to complex organisms.</p>
+                        <ol class="pathway-steps">
+                            <li><span>Introductory Chemistry</span></li>
+                            <li><span>Cellular & Molecular Biology</span></li>
+                            <li><span>Genetics and Heredity</span></li>
+                            <li><span>Zoology: Animal Diversity</span></li>
+                        </ol>
+                        <button class="pathway-btn bg-pink-600 hover:bg-pink-700">Start Pathway</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-gray-800/50 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
+                <div>
+                    <h1 class="text-2xl font-bold">
+                        <span class="text-pink-500">Codixio</span><span class="text-purple-500 text-2xl">.</span>
+                    </h1>
+                </div>
+                <div class="hidden md:flex">
+                    <nav class="flex items-center space-x-2">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Home</a>
+                        <a href="#subjects" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Subjects</a>
+                        <a href="#features" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Features</a>
+                        <a href="#research" class="nav-link text-gray-300 hover:text-pink-700 px-3 py-2 rounded-full text-sm font-medium transition-colors">Research</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-phone text-pink-500"></i>
+                    <span class="text-gray-300 font-medium">+92 344 2315703</span>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800/50 text-center text-gray-500 text-sm">
+                © 2025 Codixio. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div id="chatModal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden items-center justify-center p-4">
+        <div class="bg-gray-900 border-gray-800 rounded-xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between p-6 border-b border-gray-800">
+                <div class="flex items-center space-x-4">
+                    <div id="subjectIcon" class="text-3xl text-purple-400 w-12 text-center"></div>
+                    <div>
+                        <h3 id="subjectTitle" class="text-2xl font-bold text-pink-400 mb-1"></h3>
+                        <p class="text-gray-400">AI Learning Assistant</p>
+                    </div>
+                </div>
+                <button onclick="closeChat()" class="text-gray-400 hover:text-white text-2xl font-light">&times;</button>
+            </div>
+            <div id="chatMessages" class="flex-1 p-6 chat-container"></div>
+            <div class="p-6 border-t border-gray-800">
+                <div class="flex space-x-4">
+                    <input type="text" id="chatInput" placeholder="Ask your question..." class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-pink-600" onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()" id="sendButton" class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+            style.textContent = `
+                * { font-family: 'Inter', sans-serif; }
+                .neural-network-container { position: relative; }
+                .node { position: absolute; width: 10px; height: 10px; background-color: #ec4899; border-radius: 50%; box-shadow: 0 0 12px #ec4899; animation: pulse 2s infinite ease-in-out; }
+                .node:nth-child(2) { animation-delay: -0.5s; background-color: #a855f7; box-shadow: 0 0 12px #a855f7; }
+                .node:nth-child(3) { animation-delay: -1s; }
+                .node:nth-child(4) { animation-delay: -1.2s; background-color: #a855f7; box-shadow: 0 0 12px #a855f7; }
+                .node:nth-child(5) { animation-delay: -0.3s; }
+                .node:nth-child(6) { animation-delay: -0.8s; background-color: #a855f7; box-shadow: 0 0 12px #a855f7; }
+                @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.7; } 50% { transform: scale(1.2); opacity: 1; } }
+                .connections { position: absolute; top: 0; left: 0; pointer-events: none; }
+                .connections line { stroke: rgba(139, 92, 246, 0.3); stroke-width: 1px; animation: draw-line 4s infinite ease-in-out; }
+                .connections line:nth-child(1) { animation-delay: -0.5s; }
+                .connections line:nth-child(2) { animation-delay: -1s; }
+                .connections line:nth-child(3) { stroke: rgba(236, 72, 153, 0.3); animation-delay: -1.5s; }
+                .connections line:nth-child(4) { animation-delay: -2s; }
+                .connections line:nth-child(5) { stroke: rgba(236, 72, 153, 0.3); animation-delay: -2.5s; }
+                .connections line:nth-child(6) { animation-delay: -3s; }
+                @keyframes draw-line { 0%, 100% { stroke-dasharray: 0, 1000; } 50% { stroke-dasharray: 1000, 1000; } }
+                .progress-bar-fill { transform: scaleX(0); transform-origin: left; transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1); }
+                .progress-bar-fill.animated { transform: scaleX(1); }
+                .stat-counter-glow { text-shadow: 0 0 12px rgba(192, 132, 252, 0.6); transition: text-shadow 0.3s ease-in-out; }
+                p { font-size: 15px !important; }
+                .bento-card p { font-size: 15px !important; }
+                .bento-card p.text-sm { font-size: 14px !important; }
+                .gradient-bg { background: black; }
+                .card-hover { transition: all 0.3s ease; }
+                .card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(236, 72, 153, 0.3); }
+                @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+                .animate-float { animation: float 6s ease-in-out infinite; }
+                @keyframes typing { from { width: 0 } to { width: 100% } }
+                @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #ec4899 } }
+                .typing-animation { display: inline-block; overflow: hidden; border-right: 2px solid #ec4899; white-space: nowrap; animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite; }
+                .chat-container { max-height: 400px; overflow-y: auto; }
+                .chat-container::-webkit-scrollbar { width: 6px; }
+                .chat-container::-webkit-scrollbar-track { background: #1f2937; }
+                .chat-container::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 3px; }
+                @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+                .loader { border: 2px solid #1f2937; border-top: 2px solid #ec4899; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; }
+                @keyframes slide-in-up { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+                .animate-slide-in-up { animation: slide-in-up 0.8s ease-out forwards; opacity: 0; }
+                #modern-hero { --spotlight-color: rgba(139, 92, 246, 0.15); --spotlight-color-alt: rgba(236, 72, 153, 0.15); background-color: #030712; position: relative; overflow: hidden; }
+                .bg-grid-pattern { position: absolute; inset: 0; width: 100%; height: 100%; background-image: linear-gradient(to right, #ffffff0d 1px, transparent 1px), linear-gradient(to bottom, #ffffff0d 1px, transparent 1px); background-size: 40px 40px; opacity: 0.5; mask-image: radial-gradient(100% 100% at top center, white, transparent); }
+                #modern-hero::before { content: ''; position: absolute; top: var(--y, 0); left: var(--x, 0); transform: translate(-50%, -50%); width: 600px; height: 600px; background-image: radial-gradient(circle, var(--spotlight-color), transparent 60%), radial-gradient(circle, var(--spotlight-color-alt), transparent 60%); background-blend-mode: screen; border-radius: 50%; filter: blur(100px); opacity: 0; transition: opacity 0.4s ease-out; pointer-events: none; }
+                #modern-hero:hover::before { opacity: 1; }
+                .bento-card { background-color: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 1.5rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+                .bento-card:hover { transform: translateY(-8px); border-color: rgba(236, 72, 153, 0.5); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); }
+                .bento-card::after { content: ''; position: absolute; top: 0; left: -200%; width: 200%; height: 100%; transform: skewX(-25deg); background-image: linear-gradient( to right, transparent, rgba(255, 255, 255, 0.05), transparent ); transition: left 0.8s ease; }
+                .bento-card:hover::after { left: 200%; }
+                .creator-img { border: 3px solid rgba(255, 255, 255, 0.2); transition: border-color 0.3s ease; }
+                .bento-card:hover .creator-img { border-color: #ec4899; }
+                #learning-hub { background: #030712; position: relative; overflow: hidden; }
+                .hub-card { background-color: black; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 1.5rem; padding: 2.5rem; width: 100%; max-width: 999px; margin: 0 auto; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid rgba(255, 255, 255, .2) }
+                .custom-select-wrapper { position: relative; width: 100%; }
+                .custom-select { appearance: none; -webkit-appearance: none; width: 100%; padding: 1rem 1.5rem; background-color: #1f2937; border: 1px solid #4b5563; border-radius: 0.75rem; color: #fff; font-size: 1rem; font-weight: 500; cursor: pointer; transition: border-color 0.3s ease; }
+                .custom-select:hover, .custom-select:focus { border-color: #8b5cf6; outline: none; }
+                .custom-select-wrapper::after { content: '▼'; position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; transition: color 0.3s ease; }
+                .custom-select-wrapper:hover::after { color: #fff; }
+                .dynamic-content { text-align: center; margin-top: 2rem; padding: 2rem; background: rgba(100, 75, 75, 0.075); border-radius: 1rem; border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.5s ease-in-out; }
+                .dynamic-content .icon { font-size: 3rem; line-height: 1; transition: transform 0.4s ease; }
+                .hub-card:hover .dynamic-content .icon { transform: scale(1.1) rotate(-5deg); }
+                .action-bar { margin-top: 2rem; display: flex; gap: 0.75rem; }
+                .action-input { flex-grow: 1; background-color: #1f2937; border: 1px solid #4b5563; color: #fff; padding: 0.75rem 1rem; border-radius: 0.5rem; transition: all 0.3s ease; }
+                .action-input::placeholder { color: #6b7280; }
+                .action-input:focus { outline: none; border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2); }
+                .action-btn { color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; white-space: nowrap; transition: all 0.3s ease; }
+                .action-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(236, 72, 153, 0.3); }
+                #code-analyzer-section { background: #030712; padding: 6rem 1rem; font-family: 'Inter', sans-serif; position: relative; overflow: hidden; }
+                .analyzer-container-wrapper { max-width: 56rem; margin: 0 auto; }
+                .analyzer-header { text-align: center; margin-bottom: 4rem; }
+                .analyzer-header h2 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 800; color: #fff; }
+                @media (min-width: 768px) { .analyzer-header h2 { font-size: 3rem; line-height: 1; } }
+                .analyzer-header p { color: #9ca3af; max-width: 42rem; margin: 0 auto; }
+                .analyzer-main-ui { background-color: #000000; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+                @media (min-width: 1024px) { .analyzer-main-ui { padding: 2rem; } }
+                .analyzer-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+                @media (min-width: 1024px) { .analyzer-grid { grid-template-columns: 1fr 1fr; } }
+                .code-editor { background-color: #1F2937; border-radius: 0.75rem; display: flex; flex-direction: column; min-height: 400px; }
+                .code-editor-header { padding: 0.75rem 1rem; border-bottom: 1px solid #374151; display: flex; align-items: center; gap: 0.5rem; }
+                .code-editor-header .dot { width: 12px; height: 12px; border-radius: 50%; }
+                .code-editor textarea { flex-grow: 1; background: transparent; border: none; color: #e5e7eb; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.9rem; line-height: 1.7; padding: 1rem; resize: none; }
+                .code-editor textarea:focus { outline: none; }
+                .code-editor textarea::placeholder { color: #6b7280; }
+                .analysis-report { background-color: #1F2937; border-radius: 0.75rem; padding: 1.5rem; min-height: 400px; max-height: 400px; overflow-y: auto; }
+                .analysis-report h4 { color: #fff; font-size: 1.125rem; font-weight: 600; padding-bottom: 1rem; border-bottom: 1px solid #374151; }
+                .analysis-report .placeholder-text { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #6b7280; text-align: center; }
+                .analyzer-submit-btn { grid-column: 1 / -1; margin-top: 1.5rem; width: 100%; background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%); color: white; padding: 0.8rem 1.5rem; border-radius: 9999px; border: none; font-weight: 600; font-size: 1rem; text-align: center; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+                .analyzer-submit-btn:hover:not(:disabled) { transform: scale(1.03); box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3); }
+                .analyzer-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+                .pathway-card { background-color: #000000; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.5rem; padding: 2.5rem; display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
+                .pathway-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); border-color: #8b5cf6; }
+                .pathway-card .pathway-icon { background-color: rgba(139, 92, 246, 0.1); border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; flex-shrink: 0; color: #a78bfa; }
+                .pathway-steps { list-style: none; padding-left: 2rem; position: relative; margin-top: 1rem; }
+                .pathway-steps::before { content: ''; position: absolute; left: 0; top: 0.75rem; bottom: 0.75rem; width: 3px; background-color: #8b5cf6; border-radius: 2px; opacity: 0.5; transition: opacity 0.3s ease; }
+                .pathway-card:hover .pathway-steps::before { opacity: 1; }
+                .pathway-steps li { position: relative; padding-left: 1.25rem; margin-bottom: 1.5rem; }
+                .pathway-steps li:last-child { margin-bottom: 0; }
+                .pathway-steps li::before { content: ''; position: absolute; left: -8.5px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; background-color: #111827; border: 3px solid #6d28d9; z-index: 1; transition: all 0.3s ease; }
+                .pathway-card:hover .pathway-steps li::before { border-color: #ec4899; transform: translateY(-50%) scale(1.1); }
+                .pathway-steps li span { font-weight: 500; color: #d1d5db; }
+                .pathway-btn { margin-top: 2rem; align-self: flex-start; color: white; padding: 0.75rem 1.75rem; border-radius: 9999px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+                .pathway-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4); }
+            `;
+            document.head.appendChild(style);
+
+            const hero = document.getElementById('modern-hero');
+            if (hero) {
+                hero.addEventListener('mousemove', e => {
+                    const rect = hero.getBoundingClientRect();
+                    hero.style.setProperty('--x', `${e.clientX - rect.left}px`);
+                    hero.style.setProperty('--y', `${e.clientY - rect.top}px`);
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.id === 'live-activity-card') {
+                            const progressBar = entry.target.querySelector('.progress-bar-fill');
+                            progressBar.classList.add('animated');
+                            const counter = entry.target.querySelector('.stat-counter-glow');
+                            animateCounter(counter);
+                            observer.unobserve(entry.target);
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.5
+            });
+
+            const activityCard = document.getElementById('live-activity-card');
+            if (activityCard) {
+                observer.observe(activityCard);
+            }
+
+            const animateCounter = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                const suffix = counter.getAttribute('data-suffix') || '';
+                const duration = 1500;
+                let startTimestamp = null;
+
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const current = Math.floor(progress * target);
+                    counter.innerText = current.toLocaleString() + suffix;
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        counter.innerText = target.toLocaleString() + suffix;
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+        });
+
+        const API_KEY = 'AIzaSyCpIy0wlqNvVIoT7wxeK9468YMXJ85VrI0';
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+        let currentSubject = '';
+
+        (function() {
+            emailjs.init("ZwWv14yhCjSSUxn9K");
+        })();
+
+        const subjectConfig = {
+            research: {
+                icon: '<i class="fa-solid fa-magnifying-glass"></i>',
+                title: 'Research Inquiry',
+                context: "You are an expert research assistant, Codixio AI. Provide a detailed, factual, and well-structured answer to the user's query. Use Markdown for formatting, such as headings, bold text, and bullet points to make the information clear and easy to understand."
+            },
+            zoology: {
+                icon: '<i class="fa-solid fa-paw"></i>',
+                title: 'Zoology',
+                context: 'You are an expert zoologist...'
+            },
+            chemistry: {
+                icon: '<i class="fa-solid fa-flask-vial"></i>',
+                title: 'Chemistry',
+                context: 'You are an expert chemist...'
+            },
+            computer: {
+                icon: '<i class="fa-solid fa-laptop-code"></i>',
+                title: 'Computer Science',
+                context: 'You are an expert computer scientist...'
+            },
+            physics: {
+                icon: '<i class="fa-solid fa-atom"></i>',
+                title: 'Physics',
+                context: 'You are an expert physicist...'
+            },
+            english: {
+                icon: '<i class="fa-solid fa-book-open-reader"></i>',
+                title: 'English',
+                context: 'You are an expert in English literature and grammar...'
+            },
+            history: {
+                icon: '<i class="fa-solid fa-landmark"></i>',
+                title: 'History',
+                context: 'You are an expert historian...'
+            }
+        };
+        
+        function performResearchSearch() {
+            if (!isUserLoggedIn()) {
+                alert('Please log in to use the research tool.');
+                openLoginModal();
+                return;
+            }
+            const input = document.getElementById('researchInput');
+            const query = input.value.trim();
+            if (!query) {
+                alert('Please enter a topic to research.');
+                return;
+            }
+        
+            openSubject('research');
+        
+            setTimeout(() => {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = '<div class="space-y-4"></div>';
+                
+                addMessage(query, 'user');
+        
+                const loadingId = addLoadingMessage();
+                callAI(query, loadingId);
+                
+            }, 100);
+        }
+
+        function isUserLoggedIn() {
+            return localStorage.getItem('userEmail') !== null;
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+            document.getElementById('emailInput').focus();
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function performLogin() {
+            const emailInput = document.getElementById('emailInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const email = emailInput.value.trim();
+
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+
+            const serviceID = 'service_x3kpx93';
+            const templateID = 'template_v2yruoe';
+
+            emailjs.send(serviceID, templateID, {
+                    user_email: email
+                })
+                .then(function(response) {
+                    console.log('EmailJS SUCCESS!', response.status, response.text);
+                    localStorage.setItem('userEmail', email);
+                    closeLoginModal();
+                    updateAuthUI();
+                    alert('Login successful! You can now access all subjects.');
+                }, function(error) {
+                    console.log('EmailJS FAILED...', error);
+                    alert('An error occurred during login. Please try again.');
+                })
+                .finally(function() {
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Continue with Email';
+                });
+        }
+
+        function performLogout() {
+            localStorage.removeItem('userEmail');
+            updateAuthUI();
+            alert('You have been successfully logged out.');
+        }
+
+        function updateAuthUI() {
+            const authContainer = document.getElementById('auth-container');
+            if (isUserLoggedIn()) {
+                const email = localStorage.getItem('userEmail');
+                authContainer.innerHTML = `
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-300">${email}</span>
+                    <button onclick="performLogout()" class="bg-gray-700 text-white px-5 py-2 rounded-full font-semibold text-sm hover:bg-gray-600 transition-all duration-300">
+                        Logout
+                    </button>
+                </div>`;
+            } else {
+                authContainer.innerHTML = `
+                <button onclick="openLoginModal()" class="bg-pink-600 text-white px-5 py-2 rounded-full font-semibold text-sm hover:bg-pink-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    Login
+                </button>`;
+            }
+        }
+
+        function scrollToSubjects() {
+            document.getElementById('subjects').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function openSubject(subject) {
+            if (!isUserLoggedIn()) {
+                alert('Please log in to start a learning session.');
+                openLoginModal();
+                return;
+            }
+            currentSubject = subject;
+            const config = subjectConfig[subject];
+            document.getElementById('subjectIcon').innerHTML = config.icon;
+            document.getElementById('subjectTitle').textContent = config.title;
+            const chatModal = document.getElementById('chatModal');
+            chatModal.classList.remove('hidden');
+            chatModal.classList.add('flex');
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = `<div class="space-y-4"><div class="bg-gray-800 rounded-lg p-4 max-w-xs"><p>Hello! I'm your AI assistant. Ask me anything about ${config.title}!</p></div></div>`;
+            document.getElementById('chatInput').focus();
+        }
+
+        function closeChat() {
+            document.getElementById('chatModal').classList.add('hidden');
+            document.getElementById('chatModal').classList.remove('flex');
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') sendMessage();
+        }
+
+        async function callAI(message, loadingId) {
+            const config = subjectConfig[currentSubject];
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: `${config.context}\n\nUser question: ${message}`
+                            }]
+                        }]
+                    })
+                });
+                if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+                const data = await response.json();
+                removeLoadingMessage(loadingId);
+                if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+                    addMessage(data.candidates[0].content.parts[0].text, 'ai');
+                } else {
+                    addMessage('Sorry, I received an unexpected response. Please try again.', 'ai');
+                }
+            } catch (error) {
+                console.error(error);
+                removeLoadingMessage(loadingId);
+                addMessage('An error occurred. Please check your API key and try again.', 'ai');
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            addMessage(message, 'user');
+            input.value = '';
+            const loadingId = addLoadingMessage();
+            await callAI(message, loadingId);
+        }
+
+        function addMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            let messagesContainer = chatMessages.querySelector('.space-y-4');
+            if (!messagesContainer) {
+                messagesContainer = document.createElement('div');
+                messagesContainer.className = 'space-y-4';
+                chatMessages.appendChild(messagesContainer);
+            }
+            const messageDiv = document.createElement('div');
+            messageDiv.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+            messageDiv.innerHTML = `<div class="${sender === 'user' ? 'bg-pink-600' : 'bg-gray-800'} rounded-lg p-4 max-w-xs lg:max-w-md"><p>${message.replace(/\n/g, '<br>')}</p></div>`;
+            messagesContainer.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addLoadingMessage() {
+            const chatMessages = document.getElementById('chatMessages');
+            let messagesContainer = chatMessages.querySelector('.space-y-4');
+            const loadingId = 'loading-' + Date.now();
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = loadingId;
+            loadingDiv.className = 'flex justify-start';
+            loadingDiv.innerHTML = `<div class="bg-gray-800 rounded-lg p-4 max-w-xs"><div class="flex items-center space-x-2"><div class="loader"></div><p class="text-gray-400">Thinking...</p></div></div>`;
+            messagesContainer.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return loadingId;
+        }
+
+        function removeLoadingMessage(loadingId) {
+            const loadingElement = document.getElementById(loadingId);
+            if (loadingElement) loadingElement.remove();
+        }
+
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        [document.getElementById('chatModal'), document.getElementById('loginModal')].forEach(modal => {
+            modal.addEventListener('click', e => {
+                if (e.target === modal) modal.classList.add('hidden');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', updateAuthUI);
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const codeInput = document.getElementById('codeInput');
+            const analysisOutput = document.getElementById('analysisOutput');
+            const API_KEY = 'AIzaSyCpIy0wlqNvVIoT7wxeK9468YMXJ85VrI0';
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+
+            const analyzeCodeWithAI = async () => {
+                const userInput = codeInput.value.trim();
+                if (!userInput) {
+                    analysisOutput.innerHTML = '<p class="text-yellow-400 text-center">Please enter code or a request.</p>';
+                    return;
+                }
+
+                analyzeBtn.disabled = true;
+                analyzeBtn.innerHTML = '<div class="loader"></div><span>Analyzing...</span>';
+                analysisOutput.innerHTML = '<div class="placeholder-text"><div class="loader"></div>Thinking...</div>';
+
+                const prompt = `
+                You are "Codixio AI", an expert code analyzer and generator.
+                Analyze the user's input. The input could be code or a natural language request.
+                - If code: Identify bugs, suggest optimizations, and provide a corrected version.
+                - If a request: Generate the corresponding HTML, CSS, and/or JavaScript.
+                Format your response using these headers: ### ANALYSIS:, ### CODE:, ### REPORT:.
+                User's Request: "${userInput}"`;
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [{
+                                    text: prompt
+                                }]
+                            }]
+                        })
+                    });
+                    if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+                    const data = await response.json();
+                    if (data.candidates && data.candidates[0].content.parts[0].text) {
+                        displayFormattedResponse(data.candidates[0].content.parts[0].text);
+                    } else {
+                        throw new Error("Invalid API response structure.");
+                    }
+                } catch (error) {
+                    console.error(error);
+                    analysisOutput.innerHTML = `<p class="text-red-400 text-center">Error: ${error.message}</p>`;
+                } finally {
+                    analyzeBtn.disabled = false;
+                    analyzeBtn.innerHTML = `<i class="fa-solid fa-gears"></i><span>Re-Analyze & Generate</span>`;
+                }
+            };
+
+            const displayFormattedResponse = (text) => {
+                analysisOutput.innerHTML = '';
+                const codeMatch = text.match(/### CODE:\s*```(?:\w+\n)?([\s\S]*?)```/s);
+                const reportMatch = text.match(/### REPORT:\s*([\s\S]*)/s);
+
+                if (reportMatch) {
+                    reportMatch[1].trim().split('\n').forEach(item => {
+                        let cleanedItem = item.replace(/^[\s*-\d.]+/g, '').trim();
+                        if (!cleanedItem) return;
+                        let iconClass = 'fa-solid fa-lightbulb';
+                        if (cleanedItem.toLowerCase().includes('bug')) iconClass = 'fa-solid fa-bug text-red-400';
+                        if (cleanedItem.toLowerCase().includes('error')) iconClass = 'fa-solid fa-triangle-exclamation text-yellow-400';
+                        if (cleanedItem.toLowerCase().includes('suggestion')) iconClass = 'fa-solid fa-check-circle text-green-400';
+                        const itemDiv = document.createElement('div');
+                        itemDiv.className = 'report-item';
+                        itemDiv.innerHTML = `<div class="icon text-xl"><i class="${iconClass}"></i></div><div class="content"><p>${cleanedItem}</p></div>`;
+                        analysisOutput.appendChild(itemDiv);
+                    });
+                }
+                if (codeMatch && codeMatch[1].trim()) {
+                    codeInput.value = codeMatch[1].trim();
+                }
+                if (analysisOutput.innerHTML === '') {
+                    analysisOutput.innerHTML = `<p class="text-gray-300">${text.replace(/\n/g, '<br>')}</p>`;
+                }
+            };
+            analyzeBtn.addEventListener('click', analyzeCodeWithAI);
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const subjectSelector = document.getElementById('subject-selector');
+            const dynamicContent = document.getElementById('dynamic-subject-content');
+            const actionInput = document.getElementById('action-input');
+            const actionButton = document.getElementById('hub-action-btn');
+
+            const subjectDisplayConfig = {
+                computer: {
+                    icon: '<i class="fa-solid fa-laptop-code"></i>',
+                    title: 'Computer Science',
+                    description: 'Dive into algorithms, programming, and software development.',
+                    firstStep: 'What is an algorithm?'
+                },
+                physics: {
+                    icon: '<i class="fa-solid fa-atom"></i>',
+                    title: 'Physics',
+                    description: 'Explore the fundamental laws of the universe, from energy to matter.',
+                    firstStep: 'Explain Newton\'s First Law.'
+                },
+                chemistry: {
+                    icon: '<i class="fa-solid fa-flask-vial"></i>',
+                    title: 'Chemistry',
+                    description: 'Discover the world of atoms, molecules, and chemical reactions.',
+                    firstStep: 'What is the difference between an atom and a molecule?'
+                },
+                zoology: {
+                    icon: '<i class="fa-solid fa-paw"></i>',
+                    title: 'Zoology',
+                    description: 'Study the animal kingdom, from behavior to biological processes.',
+                    firstStep: 'What are the main classifications of animals?'
+                },
+                history: {
+                    icon: '<i class="fa-solid fa-landmark"></i>',
+                    title: 'History',
+                    description: 'Journey through time to understand civilizations, and their impact.',
+                    firstStep: 'Summarize the significance of Ancient Rome.'
+                },
+                english: {
+                    icon: '<i class="fa-solid fa-book-open-reader"></i>',
+                    title: 'English',
+                    description: 'Enhance your grammar, analyze literature, and improve writing skills.',
+                    firstStep: 'What are the core elements of a story?'
+                }
+            };
+
+            function updateDynamicContent(subjectId) {
+                const config = subjectDisplayConfig[subjectId];
+                if (!config) return;
+                dynamicContent.innerHTML = `
+                <div class="icon text-purple-400">${config.icon}</div>
+                <h3 class="text-2xl font-bold text-white mt-4 mb-3">${config.title}</h3>
+                <p class="text-gray-400">${config.description}</p>
+                <div class="text-sm text-gray-500 mt-4 italic">Suggested First Step: "${config.firstStep}"</div>`;
+            }
+
+            actionButton.addEventListener('click', () => {
+                if (!isUserLoggedIn()) {
+                    alert('Please log in to start learning.');
+                    openLoginModal();
+                    return;
+                }
+                const selectedSubject = subjectSelector.value;
+                let userQuery = actionInput.value.trim();
+                if (userQuery === "") {
+                    userQuery = `Create a beginner's learning pathway for ${subjectDisplayConfig[selectedSubject].title}. Start with the most fundamental concept.`;
+                }
+                openSubject(selectedSubject);
+                setTimeout(() => {
+                    const chatMessages = document.getElementById('chatMessages');
+                    chatMessages.innerHTML = '<div class="space-y-4"></div>';
+                    addMessage(userQuery, 'user');
+                    const loadingId = addLoadingMessage();
+                    callAI(userQuery, loadingId);
+                    actionInput.value = '';
+                }, 100);
+            });
+
+            subjectSelector.addEventListener('change', (e) => {
+                updateDynamicContent(e.target.value);
+            });
+
+            updateDynamicContent(subjectSelector.value);
+        });
+    </script>
+</body>
+
+</html>
